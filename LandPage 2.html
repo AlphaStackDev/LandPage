@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RCCG Interactive Hero</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+     rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #ff7e5f;
+            --accent-blue: #00d2ff;
+            --glass-bg: rgba(0, 0, 0, 0.6);
+        }
+
+        body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            background-color: #000b14; 
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        /* Navbar & Dropdown Styling */
+        .navbar {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand img { height: 50px; }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            padding: 0.5rem 1rem !important;
+        }
+
+        /* The custom dark dropdown */
+        .dropdown-menu {
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .dropdown-item {
+            color: white !important;
+            font-size: 0.85rem;
+            padding: 10px 20px;
+            transition: 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-orange);
+            color: black !important;
+        }
+
+        /* Hero Content Styling */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            z-index: 1;
+        }
+
+        #globe-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 7.5vw, 5.2rem);
+            font-weight: 800;
+            line-height: 1.05;
+            color: white;
+        }
+
+        .underline-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .animated-line {
+            position: absolute;
+            bottom: 2px;
+            top: 89px;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-orange), #feb47b);
+            border-radius: 10px;
+            width: 0; 
+            animation: lineGrow 1.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            animation-delay: 0.6s;
+        }
+
+        @keyframes lineGrow { from { width: 0; } to { width: 100%; } }
+
+        .verse { 
+            color: rgba(255,255,255,0.8); 
+            font-style: italic; 
+            font-size: 1.1rem; 
+            margin-top: 35px;
+            border-left: 3px solid var(--accent-blue);
+            padding-left: 20px;
+        }
+
+        .btn-giving {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-giving:hover { background: white; color: black; }
+    </style>
+</head>
+<body>
+
+    <canvas id="globe-canvas"></canvas>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/RCCG_Logo.png/220px-RCCG_Logo.png" alt="RCCG">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="whoDropdown" role="button" data-bs-toggle="dropdown">Who We Are</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Our History</a></li>
+                            <li><a class="dropdown-item" href="#">Our Vision</a></li>
+                            <li><a class="dropdown-item" href="#">The General Overseer</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="whatDropdown" role="button" data-bs-toggle="dropdown">What We Do</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Missions</a></li>
+                            <li><a class="dropdown-item" href="#">Corporate Social Responsibility</a></li>
+                            <li><a class="dropdown-item" href="#">Ministries</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item"><a class="nav-link" href="#">Useful Links</a></li>
+                    <li class="nav-item ms-lg-3"><a class="btn btn-giving" href="#">Online Giving</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h1 class="hero-title">
+                        The Redeemed<br>
+                        <span class="underline-wrapper">
+                            Christian
+                            <div class="animated-line"></div>
+                        </span><br>
+                        Church of God.
+                    </h1>
+                    <p class="verse">
+                        Jesus Christ the same yesterday, and today, and forever.<br>
+                        — Hebrews 13:8 —
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const canvas = document.getElementById('globe-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, particles = [];
+        const particleCount = 700;
+        let globeRadius = window.innerWidth < 768 ? 160 : 260;
+        let rotX = 0, rotY = 0, targetX = 0, targetY = 0;
+        const colors = ['#ffffff', '#ff9f43', '#00d2ff', '#ff5e5e', '#ffd700'];
+
+        class Particle {
+            constructor() {
+                this.theta = Math.random() * 2 * Math.PI;
+                this.phi = Math.acos((Math.random() * 2) - 1);
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 2 + 0.5;
+            }
+            draw() {
+                let x = globeRadius * Math.sin(this.phi) * Math.cos(this.theta);
+                let y = globeRadius * Math.sin(this.phi) * Math.sin(this.theta);
+                let z = globeRadius * Math.cos(this.phi);
+                let cY = y * Math.cos(rotX) - z * Math.sin(rotX);
+                let cZ = y * Math.sin(rotX) + z * Math.cos(rotX);
+                let cX = x * Math.cos(rotY) + cZ * Math.sin(rotY);
+                let fZ = -x * Math.sin(rotY) + cZ * Math.cos(rotY);
+                let scale = 1100 / (1100 + fZ);
+                let canvasX = cX * scale + (width * 0.75); 
+                let canvasY = cY * scale + (height * 0.5);
+                let opacity = (fZ + globeRadius) / (2 * globeRadius);
+                ctx.beginPath();
+                ctx.arc(canvasX, canvasY, this.size * scale, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = opacity * 0.7;
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            globeRadius = width < 768 ? 140 : 260;
+            particles = [];
+            for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            rotX += (targetX - rotX) * 0.05;
+            rotY += (targetY - rotY) * 0.05;
+            targetY += 0.0015;
+            particles.forEach(p => p.draw());
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('mousemove', (e) => {
+            targetY = (e.clientX / width - 0.5) * 2.5;
+            targetX = (e.clientY / height - 0.5) * -2.5;
+        });
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+  *{
+    margin: 0;
+    padding: 0;
+   
+  }
+
+  body, html { 
+            margin: 0; padding: 0; height: 100%; 
+            /* background-color: #000b14;  */
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+/* 1. Background Carousel */
+        #bg-carousel {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -2;
+            background-image: url('img/Download Group of crowd of Christians raise their hands in the air worshiping the cross_ Religion concept of faith and prayer with bright sunset for free.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        .carousel-item img {
+            height: 100vh;
+            object-fit: cover;
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: -1;
+        }
+
+        /* 2. Glassmorphism for Bottom Container */
+        .glass-container {
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+        }
+
+        /* 3. Floating Chat Button (Left) */
+        .btn-float-left {
+            position: relative;
+            left: 60px;
+            margin-top: 33%;
+            bottom: 110px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1050;
+        }
+
+        /* 4. Red Buttons with Radius */
+        .cta-btn {
+            background-color: #dc3545 !important; /* Bootstrap Red */
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 30px; /* High radius for pill shape */
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            font-weight: 600;
+        }
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #b02a37 !important;
+            color: white !important;
+        }
+
+        .nav-link { color: white !important; }
+
+        /* Custom Red Arrow Bars */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: #dc3545; /* Bootstrap Red */
+    background-size: 50% 50%; /* Makes the arrow symbol slightly smaller inside the box */
+    border-radius: 50%; /* Circular background */
+    width: 50px;
+    height: 50px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 8%; /* Adjusts how far from the edge the clickable area is */
+    opacity: 0.8; /* Makes them slightly visible always */
+}
+
+.carousel-control-prev:hover,
+.carousel-control-next:hover {
+    opacity: 1; /* Fully visible on hover */
+}
